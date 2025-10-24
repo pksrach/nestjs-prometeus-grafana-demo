@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      # mounts the prometheus config from this folder
+      - ./prometheus.yml.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      # map Grafana web UI to host port 3004 to avoid conflict with other apps
+      - "3004:3000"
+    restart: unless-stopped

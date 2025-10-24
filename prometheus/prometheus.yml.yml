@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'nestjs-app' # your app job name
+    static_configs:
+      - targets: ['172.27.21.12:3005'] # your app host and port, if use container, just use ip of docker or container name
